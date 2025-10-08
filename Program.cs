@@ -297,7 +297,7 @@ namespace ElectromarketApp
                         }
                         break;
 
-                    case "0":
+                    case "s":
                         salir = true;
                         break;
 
