@@ -30,7 +30,7 @@ namespace ElectromarketApp
         {
             
             int nuevo = Stock + delta;
-            if (nuevo < 0) throw new InvalidOperationException("El ajuste dejaría el stock negativo");
+            if (nuevo < 0) throw new InvalidOperationException("El ajuste dejaría el stock en negativo");
             Stock = nuevo;
         }
 
@@ -164,19 +164,20 @@ namespace ElectromarketApp
             Console.WriteLine("1) Agregar producto");
             Console.WriteLine("2) Ajustar stock (suma/resta)");
             Console.WriteLine("3) Eliminar producto");
-            Console.WriteLine("4) Listar productos");
+            Console.WriteLine("4) Lista de productos en inventario");
             Console.WriteLine("5) Buscar por nombre");
             Console.WriteLine("6) Buscar por código");
-            Console.WriteLine("0) Salir");
+            Console.WriteLine("s) Salir");
             Console.Write("Seleccione una opción: ");
         }
 
         public static void ImprimirTabla(IEnumerable<Producto> productos)
         {
-            Console.WriteLine("\nCódigo | Nombre | Precio | Stock");
-            Console.WriteLine("-----------------------------------------");
+            Console.WriteLine("\n{0,-10} | {1,-20} | {2,10} | {3,6}", "Código", "Nombre", "Precio", "Stock");
+            Console.WriteLine("---------------------------------------------------------------------");
+
             foreach (var p in productos)
-                Console.WriteLine(p.ToString());
+                Console.WriteLine("{0,-10} | {1,-20} | {2,10:0.00} | {3,6}", p.Codigo, p.Nombre, p.Precio, p.Stock);
         }
     }
 
@@ -209,10 +210,10 @@ namespace ElectromarketApp
                             decimal precio = Input.LeerDecimalNoNegativo("Precio");
                             int stock = Input.LeerEnteroNoNegativo("Stock");
 
-                            Console.WriteLine($"\nResumen: {codigo} | {nombre} | {precio:0.00} | {stock}");
+                            Console.WriteLine($"\nResumen: {codigo}        |     {nombre}       |    {precio:0.00}   |     {stock}");
                             if (!Input.Confirmar("¿Confirmar alta?")) break;
 
-                            inventario.Agregar(new Producto(codigo, nombre, precio, stock));
+                            inventario.Agregar(new Producto(codigo,        nombre,       precio,      stock));
                             Console.WriteLine("Producto agregado correctamente.");
                         }
                         catch (Exception ex)
